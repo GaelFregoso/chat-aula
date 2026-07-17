@@ -1,0 +1,66 @@
+<ion-content [fullscreen]="true" class="page-content">
+  <div class="content-block" *ngIf="user$ | async as currentUser">
+    <div class="top-header">
+      <div class="user-info">
+        <ion-avatar class="user-avatar">
+          <img *ngIf="currentUser.photoURL" [src]="currentUser.photoURL" />
+          <div *ngIf="!currentUser.photoURL" class="avatar-fallback">
+            {{ getInitials(currentUser.displayName, currentUser.email) }}
+          </div>
+        </ion-avatar>
+        <div class="user-text">
+          <h1 class="page-title">Salas de chat</h1>
+          <p class="user-email">{{ currentUser.email }}</p>
+        </div>
+      </div>
+      <ion-button fill="clear" class="logout-btn" (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <div class="search-wrap">
+      <ion-searchbar
+        placeholder="Buscar sala"
+        [(ngModel)]="search"
+        showCancelButton="never"
+        showClearButton="never"
+      ></ion-searchbar>
+    </div>
+
+    <div class="category-bar">
+      <button
+        *ngFor="let category of categories"
+        class="category-chip"
+        [class.active]="category === activeCategory"
+        (click)="selectCategory(category)"
+      >
+        {{ category }}
+      </button>
+    </div>
+
+    <div class="room-list">
+      <div class="room-card" *ngFor="let room of rooms">
+        <div class="room-accent" [style.background]="room.accent"></div>
+        <div class="room-content">
+          <div class="room-icon" [style.background]="room.accent + '22'">
+            <ion-icon [name]="room.icon" [style.color]="room.accent"></ion-icon>
+          </div>
+          <div class="room-details">
+            <div class="room-title-row">
+              <h2>{{ room.title }}</h2>
+              <span class="room-time" [class.unread]="room.badge">{{ room.time }}</span>
+            </div>
+            <p>{{ room.subtitle }}</p>
+          </div>
+        </div>
+        <ion-badge *ngIf="room.badge" class="room-badge">{{ room.badge }}</ion-badge>
+      </div>
+    </div>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="add-fab">
+    <ion-fab-button color="primary">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -58,7 +58,7 @@ export class LoginPage implements OnInit {
 async login() {
   try {
     await this.authService.login(this.email, this.password);
-    this.router.navigateByUrl('/home');
+    this.router.navigateByUrl('/tabs/chats');
   } catch (error: any) {
     console.error('Error de login:', error.code, error.message);
     // aquí puedes mostrar un ion-toast con el mensaje de error

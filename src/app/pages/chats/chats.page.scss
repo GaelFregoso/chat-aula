@@ -1,0 +1,214 @@
+:host {
+  display: block;
+}
+
+.page-content {
+  --background: #f4f7ff;
+}
+
+.content-block {
+  padding: 16px 16px 24px;
+}
+
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 46px;
+  height: 46px;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.avatar-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #1550e6;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  color: #1550e6;
+}
+
+.user-email {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.logout-btn {
+  --color: #1550e6;
+  font-size: 20px;
+}
+
+.search-wrap {
+  margin-bottom: 14px;
+
+  ion-searchbar {
+    --background: #e4eaff;
+    --border-radius: 16px;
+    --placeholder-color: #8891a8;
+    --icon-color: #8891a8;
+    --box-shadow: none;
+    padding: 0;
+  }
+}
+
+.category-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  overflow-x: auto;
+}
+
+.category-chip {
+  flex-shrink: 0;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  background: #e4eaff;
+  color: #33415f;
+  cursor: pointer;
+
+  &.active {
+    background: #1550e6;
+    color: #ffffff;
+  }
+}
+
+.room-list {
+  display: grid;
+  gap: 14px;
+}
+
+.room-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 24px rgba(14, 43, 117, 0.06);
+  overflow: visible;
+}
+
+.room-accent {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 5px;
+  border-radius: 4px;
+}
+
+.room-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.room-icon {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+
+  ion-icon {
+    font-size: 22px;
+  }
+}
+
+.room-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.room-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.room-details h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.room-details p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: #6f7896;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.room-time {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #9aa5b8;
+  white-space: nowrap;
+
+  &.unread {
+    color: #1550e6;
+    font-weight: 700;
+  }
+}
+
+.room-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  --background: #1550e6;
+  --color: #ffffff;
+  box-shadow: 0 6px 14px rgba(21, 80, 230, 0.35);
+}
+
+.add-fab {
+  margin-bottom: 8px;
+  margin-right: 4px;
+
+  ion-fab-button {
+    --background: #1550e6;
+    --border-radius: 18px;
+    --box-shadow: 0 12px 26px rgba(21, 80, 230, 0.35);
+  }
+}
