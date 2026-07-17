@@ -1,0 +1,79 @@
+<ion-content [fullscreen]="true" class="login-page">
+  <div class="page-inner">
+    <div class="blob blob-blue" aria-hidden="true"></div>
+    <div class="blob blob-green" aria-hidden="true"></div>
+
+    <div class="center-wrap">
+      <div class="brand">
+        <div class="app-icon">
+          <ion-icon name="chatbox-ellipses" class="brand-icon"></ion-icon>
+        </div>
+        <h1 class="title">Chat Aula</h1>
+        <p class="subtitle">Comunicación en tiempo real para estudiantes</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="card-header">
+          <h2>Bienvenido</h2>
+          <p class="small">USA TU CORREO PARA ENTRAR AL CHAT</p>
+        </div>
+
+        <form (ngSubmit)="login()">
+          <div class="field-group">
+            <ion-label class="field-label">Correo Electrónico</ion-label>
+            <div class="input-wrap">
+              <ion-icon [name]="mailIcon" class="input-icon left"></ion-icon>
+              <ion-input
+                [(ngModel)]="email"
+                name="email"
+                type="email"
+                placeholder="tu@universidad.edu"
+              ></ion-input>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="label-row">
+              <ion-label class="field-label">Contraseña</ion-label>
+              <a class="forgot" (click)="forgotPassword($event)">¿Olvidaste tu contraseña?</a>
+            </div>
+            <div class="input-wrap">
+              <ion-icon [name]="lockIcon" class="input-icon left"></ion-icon>
+              <ion-input
+                [(ngModel)]="password"
+                name="password"
+                [type]="showPassword ? 'text' : 'password'"
+                placeholder="••••••••"
+              ></ion-input>
+              <ion-icon
+                [name]="showPassword ? eyeOffIcon : eyeIcon"
+                class="input-icon eye-icon"
+                (click)="togglePasswordVisibility()"
+              ></ion-icon>
+            </div>
+          </div>
+
+          <ion-button type="submit" expand="block" class="login-btn">
+            Iniciar sesión
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </ion-button>
+        </form>
+
+        <div class="divider"></div>
+
+        <div class="card-footer">
+          <p class="no-account">¿No tienes una cuenta todavía?</p>
+          <a class="create-link" (click)="goToRegister()">
+            Crear cuenta <ion-icon name="person-add-outline"></ion-icon>
+          </a>
+        </div>
+      </div>
+
+      <div class="trust-footer">
+        <span class="trust-item"><ion-icon name="school-outline"></ion-icon> Académico</span>
+        <span class="trust-item"><ion-icon name="shield-checkmark-outline"></ion-icon> Seguro</span>
+      </div>
+      <p class="copyright">© 2024 CHAT AULA ECOSYSTEM</p>
+    </div>
+  </div>
+</ion-content>

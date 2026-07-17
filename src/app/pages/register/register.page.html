@@ -1,0 +1,102 @@
+<ion-content [fullscreen]="true" class="login-page">
+  <div class="page-inner">
+    <div class="blob blob-blue" aria-hidden="true"></div>
+    <div class="blob blob-green" aria-hidden="true"></div>
+
+    <div class="center-wrap">
+      <div class="brand">
+        <div class="app-icon">
+          <ion-icon name="school" class="brand-icon"></ion-icon>
+        </div>
+        <h1 class="title">Chat Aula</h1>
+        <p class="subtitle">Tu red de estudio colaborativa</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="card-header">
+          <h2>Crear cuenta</h2>
+        </div>
+
+        <form (ngSubmit)="register()">
+          <div class="field-group">
+            <ion-label class="field-label">Email</ion-label>
+            <div class="input-wrap">
+              <ion-icon [name]="mailIcon" class="input-icon left"></ion-icon>
+              <ion-input
+                [(ngModel)]="email"
+                name="email"
+                type="email"
+                placeholder="tu@universidad.edu"
+              ></ion-input>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <ion-label class="field-label">Contraseña</ion-label>
+            <div class="input-wrap">
+              <ion-icon [name]="lockIcon" class="input-icon left"></ion-icon>
+              <ion-input
+                [(ngModel)]="password"
+                name="password"
+                [type]="showPassword ? 'text' : 'password'"
+                placeholder="••••••••"
+              ></ion-input>
+              <ion-icon
+                [name]="showPassword ? eyeOffIcon : eyeIcon"
+                class="input-icon eye-icon"
+                (click)="togglePasswordVisibility()"
+              ></ion-icon>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <ion-label class="field-label">Confirmar contraseña</ion-label>
+            <div class="input-wrap" [class.input-error]="passwordMismatch">
+              <ion-icon [name]="confirmIcon" class="input-icon left"></ion-icon>
+              <ion-input
+                [(ngModel)]="confirmPassword"
+                name="confirmPassword"
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                placeholder="••••••••"
+                (ionInput)="checkPasswordMatch()"
+              ></ion-input>
+              <ion-icon
+                [name]="showConfirmPassword ? eyeOffIcon : eyeIcon"
+                class="input-icon eye-icon"
+                (click)="toggleConfirmPasswordVisibility()"
+              ></ion-icon>
+            </div>
+            <p class="error-text" *ngIf="passwordMismatch">Las contraseñas no coinciden</p>
+          </div>
+
+          <ion-button type="submit" expand="block" class="login-btn" [disabled]="!canSubmit()">
+            Registrarme
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </ion-button>
+        </form>
+
+        <div class="divider-text">
+          <span></span>
+          <p>o regístrate con</p>
+          <span></span>
+        </div>
+
+        <div class="social-row">
+          <button class="social-btn" type="button" (click)="registerWithGoogle()">
+            <ion-icon name="logo-google"></ion-icon>
+            Google
+          </button>
+          <button class="social-btn" type="button" (click)="registerWithMicrosoft()">
+            <ion-icon name="logo-windows"></ion-icon>
+            Microsoft
+          </button>
+        </div>
+      </div>
+
+      <p class="login-link-row">
+        ¿Ya tengo cuenta?
+        <a class="login-link" (click)="goToLogin()">Ya tengo cuenta</a>
+      </p>
+    </div>
+  </div>
+</ion-content>
